@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dummy Shopping | Online Store</title>
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./src/scripts/styles/shop.css">
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.js" defer></script>
+    <script src="src/scripts/shop.js" defer></script>
+</head>
+<body onload="BodyLoad()">
+    <header class="navbar navbar-expand-lg bg-white shadow-sm px-4 py-3">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold fs-3" href="#">
+                <i class="bi bi-shop"></i>
+                MO<span>Dokana</span>
+            </a>
+               <div class="input-group search-box">
+                <input type="text"
+                    id="txtSearch"
+                    class="form-control"
+                    placeholder="Search products...">
+                <button class="btn btn-warning"onclick="SearchClick()">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+            &nbsp;
+            <button class="btn btn-warning position-relative cart-button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#cart"
+                onclick="ShowCart()">
+                <i class="bi bi-cart4"></i>   
+                <span id="lblCount"
+                    class="badge bg-danger rounded-circle position-absolute top-0 start-100 translate-middle">
+                </span>
+            </button>
+        </div>
+    </header>
+    
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-warning fw-bold">
+                        WELCOME TO MO DOKANA
+                    </p>
+                    <h1>
+                        Discover Your
+                        <span>Perfect Products</span>
+                    </h1>
+                    <p class="text-muted mt-3">
+                        Find your favourite products at amazing prices.
+                        Enjoy a simple and convenient shopping experience.
+                    </p>
+                    <a href="#products" class="btn btn-warning mt-3 px-4 py-2">
+                        Shop Now
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" style="height: 450px ;width: 745px;border-radius: 15px;" alt="Shopping">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container-fluid mt-5">
+        <div class="row">
+            <!-- CATEGORY SIDEBAR -->
+            <aside class="col-md-2">
+                <div class="category-box">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-grid"></i>
+                        Categories
+                    </h5>
+                    <select
+                        id="lstCategories"
+                        class="form-select"
+                        onchange="CategoryChange()">
+                        <option value="all">
+                            All Categories
+                        </option>
+                    </select>
+                </div>
+            </aside>
+            <main class="col-md-10" id="products">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h3 class="fw-bold">Our Products</h3>
+                        <p class="text-muted">
+                            Explore our latest collection
+                        </p>
+                    </div>
+                    <select id="lstSort"
+                        class="form-select sort-box"
+                        onchange="SortProducts()">
+                        <option value="default">Sort By</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+
+                <div id="productsContainer"
+                    class="row g-4">
+                    <div class="text-center">
+                        <div class="spinner-border text-warning"></div>
+                        <p>Loading Products...</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cart">
+        <div class="offcanvas-header">
+            <h4 class="fw-bold">
+                <i class="bi bi-cart-check"></i>
+                Your Shopping Cart
+            </h4>
+            <button class="btn-close"
+                data-bs-dismiss="offcanvas">
+            </button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cartItems">
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between">
+                <h5>Total Amount:</h5>
+                <h5 class="text-warning">
+                    $<span id="lblTotal">0.00</span>
+                </h5>
+            </div>
+            <button class="btn btn-danger w-100 mt-3"
+                onclick="ClearCart()">
+                <i class="bi bi-trash"></i>
+                Clear Cart
+            </button>
+            <button class="btn btn-warning w-100 mt-2">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 p-4">
+        <h4 class="fw-bold">
+            MO<span>Dokana</span>
+        </h4>
+        <p class="text-muted">
+            Your everyday shopping destination.
+        </p>
+        <p>
+            © 2026 MO Dokana. All Rights Reserved.
+        </p>
+    </footer>
+</body>
+</html>
